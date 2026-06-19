@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Composting System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#d4fc79,#96e6a1);
+      min-height:100vh;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      color:#14532d;
+      margin-bottom:30px;
+      font-size:40px;
+    }
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .title{
+      font-size:22px;
+      color:#166534;
+      margin-bottom:15px;
+      font-weight:bold;
+    }
+
+    .value{
+      font-size:40px;
+      color:#111827;
+      margin-bottom:10px;
+    }
+
+    .status{
+      font-size:18px;
+      color:#374151;
+    }
+
+    .controls{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .control-card{
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    button{
+      margin-top:15px;
+      padding:12px 25px;
+      border:none;
+      border-radius:10px;
+      background:#16a34a;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#15803d;
+    }
+
+    .on{
+      color:green;
+      font-weight:bold;
+    }
+
+    .off{
+      color:red;
+      font-weight:bold;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:40px;
+      font-size:18px;
+      color:#14532d;
+      font-weight:bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>♻️ Smart Composting System Dashboard</h1>
+
+  <div class="dashboard">
+
+    <div class="card">
+      <div class="title">🌡 Temperature</div>
+      <div class="value" id="temp">32°C</div>
+      <div class="status">Optimal Composting Temperature</div>
+    </div>
+
+    <div class="card">
+      <div class="title">💧 Moisture</div>
+      <div class="value" id="moisture">65%</div>
+      <div class="status">Ideal Moisture Level</div>
+    </div>
+
+    <div class="card">
+      <div class="title">☁️ Gas Level</div>
+      <div class="value" id="gas">Safe</div>
+      <div class="status">Methane Monitoring</div>
+    </div>
+
+    <div class="card">
+      <div class="title">🌫 Humidity</div>
+      <div class="value" id="humidity">58%</div>
+      <div class="status">Healthy Microbial Activity</div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <div class="control-card">
+      <h2>🌀 Exhaust Fan</h2>
+      <p id="fanStatus" class="off">OFF</p>
+      <button onclick="toggleFan()">Toggle Fan</button>
+    </div>
+
+    <div class="control-card">
+      <h2>🚿 Water Pump</h2>
+      <p id="pumpStatus" class="off">OFF</p>
+      <button onclick="togglePump()">Toggle Pump</button>
+    </div>
+
+    <div class="control-card">
+      <h2>⚙️ Mixer Motor</h2>
+      <p id="mixerStatus" class="off">OFF</p>
+      <button onclick="toggleMixer()">Toggle Mixer</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Smart IoT-Based Organic Waste Management System 🌱
+  </div>
+
+  <script>
+
+    let fan = false;
+    let pump = false;
+    let mixer = false;
+
+    function toggleFan(){
+
+      fan = !fan;
+
+      document.getElementById("fanStatus").innerHTML = fan ? "ON" : "OFF";
+
+      document.getElementById("fanStatus").className = fan ? "on" : "off";
+    }
+
+    function togglePump(){
+
+      pump = !pump;
+
+      document.getElementById("pumpStatus").innerHTML = pump ? "ON" : "OFF";
+
+      document.getElementById("pumpStatus").className = pump ? "on" : "off";
+    }
+
+    function toggleMixer(){
+
+      mixer = !mixer;
+
+      document.getElementById("mixerStatus").innerHTML = mixer ? "ON" : "OFF";
+
+      document.getElementById("mixerStatus").className = mixer ? "on" : "off";
+    }
+
+    // Automatic Sensor Simulation
+
+    setInterval(() => {
+
+      let temp = Math.floor(Math.random() * 10) + 30;
+      let moisture = Math.floor(Math.random() * 20) + 50;
+      let humidity = Math.floor(Math.random() * 20) + 50;
+      let gas = Math.random() > 0.8 ? "High" : "Safe";
+
+      document.getElementById("temp").innerHTML = temp + "°C";
+      document.getElementById("moisture").innerHTML = moisture + "%";
+      document.getElementById("humidity").innerHTML = humidity + "%";
+      document.getElementById("gas").innerHTML = gas;
+
+      // Automation Logic
+
+      if(temp > 35){
+        fan = true;
+      }else{
+        fan = false;
+      }
+
+      if(moisture < 60){
+        pump = true;
+      }else{
+        pump = false;
+      }
+
+      document.getElementById("fanStatus").innerHTML = fan ? "ON" : "OFF";
+      document.getElementById("fanStatus").className = fan ? "on" : "off";
+
+      document.getElementById("pumpStatus").innerHTML = pump ? "ON" : "OFF";
+      document.getElementById("pumpStatus").className = pump ? "on" : "off";
+
+    },3000);
+
+  </script>
+
+</body>
+</html>
